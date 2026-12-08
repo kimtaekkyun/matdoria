@@ -28,7 +28,7 @@ python scripts/fetch_seoul_heritage.py
 python scripts/fetch_michelin.py
 ```
 
-원본은 `data/raw/<YYYY-MM-DD>/`에 날짜별로 저장되며 git에서 제외합니다.
+원본 스냅샷은 가능한 경우 `data/raw/<source>/<YYYY-MM-DD>/`에 저장합니다. 다만 `data/raw/` 전체가 Git 미추적 상태인 것은 아닙니다. 재수집 명령·키·한계는 [data-acquisition.md](data-acquisition.md)를 참조하세요.
 
 ### 서울미래유산 CSV 열
 
@@ -91,5 +91,5 @@ API 키가 필요한 갱신은 비용·쿼터 및 재사용 조건 확인 후 �
 - 웹앱은 `web/public/data/places.json`과 `web/public/data/build-info.json` 정적 산출물을 읽는다. 배포 시 `data/`나 Python 스크립트는 필요 없다.
 - 환경변수: Vercel 프로젝트에 `NEXT_PUBLIC_KAKAO_MAP_KEY`만 필요하다. Google Places API 키는 로컬 batch snapshot을 다시 수집할 때만 루트 `.env.local`에 필요하고 웹앱/Vercel 런타임에는 전달하지 않는다.
 - 카카오 개발자 콘솔의 JavaScript 키 "플랫폼 > Web 도메인"에 Vercel 배포 도메인(`https://<프로젝트>.vercel.app` 등)을 추가해야 지도가 뜬다 (D-022).
-- 루트 `.gitignore`가 `data/raw/`, `.env*`, `.next/`, `node_modules/`를 제외한다. 저장소 전체를 push하는 것은 문제없지만, 원본 데이터는 올라가지 않는다.
+- 루트 `.gitignore`는 현재 `data/raw/`를 무시하지만, 이전에 추적된 raw 파일은 Git에 남아 있습니다. raw 목록·재수집 방법과 추적 예외는 [data-acquisition.md](data-acquisition.md)를 참조하세요. 새 raw 파일을 추가하거나 기존 추적 파일을 제거하기 전에 출처·권한·재현 필요성을 검토합니다.
 - 데이터를 갱신했다면 `scripts/export_places.py`로 정적 JSON 두 파일을 재생성하고 검토 후 커밋/push하면 재배포된다. Production 배포는 Vercel 설정과 도메인 등록이 완료된 뒤 수행한다.

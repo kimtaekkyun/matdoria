@@ -7,6 +7,7 @@
 | [requirements.md](requirements.md) | 요구사항과 범위 |
 | [decisions.md](decisions.md) | 결정 기록 (날짜별, 번호 부여) |
 | [data-sources.md](data-sources.md) | 데이터 소스 카탈로그와 상태 |
+| [data-acquisition.md](data-acquisition.md) | Git에 없는 raw 데이터 재수집 방법과 한계 |
 | [pipeline.md](pipeline.md) | 수집, 매칭, 점수화, export 절차, 배포 |
 | [scoring-strategy.md](scoring-strategy.md) | DB 구조, 점수 전략, 외부 데이터 소스 실현 가능성 조사 |
 | [score_review.ipynb](../notebooks/score_review.ipynb) | 로컬 score snapshot 커버리지·임계값 민감도·선정 근거 분석 |
